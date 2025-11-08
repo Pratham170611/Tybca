@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "SVKB CA Firm API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Public: Services",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/services" }
+    },
+    {
+      "name": "Public: Testimonials",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/testimonials" }
+    },
+    {
+      "name": "Public: Resources",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/resources" }
+    },
+    {
+      "name": "Public: Get Slots",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/slots?date=2025-01-01" }
+    },
+    {
+      "name": "Public: Post Inquiry",
+      "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"John\",\n  \"phone\": \"9999999999\",\n  \"email\": \"john@example.com\",\n  \"message\": \"Need help with GST\"\n}"}, "url": "{{baseUrl}}/api/inquiry" }
+    },
+    {
+      "name": "Public: Post Appointment",
+      "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"serviceId\": \"<SERVICE_ID>\",\n  \"date\": \"2025-01-02\",\n  \"slot\": \"10:00\",\n  \"name\": \"John\",\n  \"phone\": \"9999999999\"\n}"}, "url": "{{baseUrl}}/api/appointment" }
+    },
+    {
+      "name": "Admin: Login",
+      "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}"}, "url": "{{baseUrl}}/api/admin/login" }
+    },
+    {
+      "name": "Admin: List Appointments",
+      "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/admin/appointments" }
+    },
+    {
+      "name": "Admin: Approve Appointment",
+      "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/admin/appointments/{{id}}/approve" }
+    },
+    {
+      "name": "Admin: Reject Appointment",
+      "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/admin/appointments/{{id}}/reject" }
+    },
+    {
+      "name": "Admin: Inquiries Export CSV",
+      "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/admin/inquiries/export" }
+    },
+    {
+      "name": "Admin: Appointments Export CSV",
+      "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/admin/appointments/export" }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "id", "value": "" }
+  ]
+}
+
+
